@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment - City Hospital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>City Hospital</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="appointment.html">Appointment</a>
+    <a href="contact.html">Contact</a>
+    <a href="whyus.html">Why Us?</a>
+  </nav>
+</header>
+
+<section class="section">
+<h2>Book Appointment</h2>
+<form name="appointmentForm" onsubmit="return validateForm()">
+<input type="text" name="name" placeholder="Your Name">
+<input type="email" name="email" placeholder="Email">
+<input type="text" name="phone" placeholder="Phone Number">
+<select name="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+<select name="doctor">
+<option value="">Select Doctor</option>
+<option>Dr. Sharma</option>
+<option>Dr. Reddy</option>
+<option>Dr. Priya</option>
+<option>Dr. Pranavi</option>
+<option>Dr. Kumar</option>
+<option>Dr. Ananya</option>
+</select>
+<select name="consultation">
+<option value="">Consultation Type</option>
+<option>Hospital Visit</option>
+<option>Online Consultation</option>
+<option>Health Checkup</option>
+</select>
+<input type="date" name="date">
+<select name="time">
+<option value="">Select Time Slot</option>
+<option>09:00 AM - 10:00 AM</option>
+<option>10:00 AM - 11:00 AM</option>
+<option>11:00 AM - 12:00 PM</option>
+<option>02:00 PM - 03:00 PM</option>
+<option>03:00 PM - 04:00 PM</option>
+<option>04:00 PM - 05:00 PM</option>
+</select>
+<button>Book Appointment</button>
+<button type="button" onclick="history.back()">Back</button>
+</form>
+
+<script>
+function validateForm(){
+let f=document.forms["appointmentForm"];
+let fields=["name","email","phone","gender","doctor","consultation","date","time"];
+for(let field of fields){if(f[field].value==""){alert("Please fill all fields"); return false;}}
+let email=/\S+@\S+\.\S+/; if(!email.test(f["email"].value)){alert("Invalid email"); return false;}
+let phone=/^[0-9]{10}$/; if(!phone.test(f["phone"].value)){alert("Invalid phone number"); return false;}
+alert("Appointment booked successfully!");
+return true;
+}
+</script>
+
+<footer>
+<p>© 2026 City Hospital</p>
+</footer>
+</body>
+</html>

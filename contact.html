@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact - City Hospital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>City Hospital</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="appointment.html">Appointment</a>
+    <a href="contact.html">Contact</a>
+    <a href="whyus.html">Why Us?</a>
+  </nav>
+</header>
+
+<section class="section">
+<h2>Contact Us</h2>
+<form name="contactForm" onsubmit="return validateContact()">
+<input type="text" name="name" placeholder="Your Name">
+<input type="email" name="email" placeholder="Email">
+<textarea name="message" rows="5" placeholder="Your Message"></textarea>
+<button>Send Message</button>
+</form>
+<p style="margin-top:20px;">
+📍 Hyderabad, India <br>
+📞 +91 9876543210 <br>
+✉️ info@cityhospital.com
+</p>
+</section>
+
+<script>
+function validateContact(){
+let f=document.forms["contactForm"];
+if(f["name"].value==""||f["email"].value==""||f["message"].value==""){alert("Please fill all fields"); return false;}
+let email=/\S+@\S+\.\S+/; if(!email.test(f["email"].value)){alert("Invalid email"); return false;}
+alert("Message sent successfully!");
+return true;
+}
+</script>
+
+<footer>
+<p>© 2026 City Hospital</p>
+</footer>
+</body>
+</html>
